@@ -18,7 +18,7 @@ Register all four configurations in `OnModelCreating` to persist the chart domai
 | Type | Entity | Description |
 |---|---|---|
 | `ChartConfiguration` | `ChartEFCoreModel` | GUID PK, Title and Description columns, TypeId/XAxisId/YAxisId FKs, one-to-many Series navigation |
-| `ChartTypeConfiguration` | `ChartTypeEFCoreModel` | GUID PK, Name column (max 128) |
+| `ChartTypeConfiguration` | `ChartTypeEFCoreModel` | GUID PK, Name column (max 64, unique index) |
 | `AxisConfiguration` | `AxisEFCoreModel` | GUID PK, Legend string column |
 | `ChartSeriesConfiguration` | `ChartSeriesEFCoreModel` | GUID PK, ChartId FK, Legend, XAxisSource, YAxisSource and LineType (max 16) columns |
 
