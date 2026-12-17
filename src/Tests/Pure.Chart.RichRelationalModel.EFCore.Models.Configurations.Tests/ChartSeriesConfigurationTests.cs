@@ -190,6 +190,42 @@ public sealed record ChartSeriesConfigurationTests
     }
 
     [Fact]
+    public void ColorIsRequired()
+    {
+        IMutableProperty property = _entityType.FindProperty(
+            nameof(ChartSeriesEFCoreModel.Color)
+        )!;
+        Assert.False(property.IsNullable);
+    }
+
+    [Fact]
+    public void ColorHasMaxLength7()
+    {
+        IMutableProperty property = _entityType.FindProperty(
+            nameof(ChartSeriesEFCoreModel.Color)
+        )!;
+        Assert.Equal(7, property.GetMaxLength());
+    }
+
+    [Fact]
+    public void ColorHasStringTypeConverter()
+    {
+        IMutableProperty property = _entityType.FindProperty(
+            nameof(ChartSeriesEFCoreModel.Color)
+        )!;
+        _ = Assert.IsType<StringTypeConverter>(property.GetValueConverter());
+    }
+
+    [Fact]
+    public void ColorHasStringValueComparer()
+    {
+        IMutableProperty property = _entityType.FindProperty(
+            nameof(ChartSeriesEFCoreModel.Color)
+        )!;
+        _ = Assert.IsType<StringValueComparer>(property.GetValueComparer());
+    }
+
+    [Fact]
     public void ChartIdIsRequired()
     {
         IMutableProperty property = _entityType.FindProperty(
