@@ -6,6 +6,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.8.0.0] — 2026-12-17
+
+### Added
+
+- **`ChartSeriesConfiguration`** maps the new series `Color` property as a
+  required column (max length 7, a `#RRGGBB` hex color) with the Pure string
+  converter and comparer.
+
+### Changed
+
+- Updated `Pure.Chart.RichRelationalModel.EFCore.Models` to
+  `0.1.0-preview.10.0.0`, which adds `Color` to `ChartSeriesEFCoreModel`.
+
+### Breaking Changes
+
+- Existing schemas need a migration: the series table gains a required
+  `Color` column.
+
 ## [0.1.0-preview.7.0.0] — 2026-11-21
 
 ### Changed
