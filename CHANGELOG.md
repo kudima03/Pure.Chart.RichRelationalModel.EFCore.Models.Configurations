@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** Updated `Pure.Chart.RichRelationalModel.EFCore.Models` to
+  `0.1.0-preview.11.0.0`, where `Equals`, `GetHashCode` and `ToString` throw
+  `NotSupportedException` on every model: compare the `Id` values instead.
+- **Breaking:** Updated `Pure.Primitives.Abstractions.EFCore.Converters` to
+  `0.1.0-preview.1.0.0`, which brings `Pure.Primitives` 4.1.0 instead of 3.8.0.
+  There, `Equals` throws `NotSupportedException` on every primitive and the
+  `Current*` types read UTC.
+
 ## [0.1.0-preview.8.0.0] — 2026-12-17
 
 ### Added
