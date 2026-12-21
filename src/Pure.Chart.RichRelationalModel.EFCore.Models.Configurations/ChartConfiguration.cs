@@ -37,17 +37,23 @@ public sealed record ChartConfiguration : IEntityTypeConfiguration<ChartEFCoreMo
             .HasConversion(new GuidTypeConverter())
             .Metadata.SetValueComparer(new GuidValueComparer());
 
-        _ = builder.HasOne(x => x.TypeNavigation).WithMany().HasForeignKey(x => x.TypeId);
+        _ = builder
+            .HasOne(x => x.TypeNavigation)
+            .WithMany()
+            .HasForeignKey(x => x.TypeId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         _ = builder
             .HasOne(x => x.XAxisNavigation)
             .WithOne()
-            .HasForeignKey<ChartEFCoreModel>(x => x.XAxisId);
+            .HasForeignKey<ChartEFCoreModel>(x => x.XAxisId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         _ = builder
             .HasOne(x => x.YAxisNavigation)
             .WithOne()
-            .HasForeignKey<ChartEFCoreModel>(x => x.YAxisId);
+            .HasForeignKey<ChartEFCoreModel>(x => x.YAxisId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         _ = builder
             .HasMany(x => x.SeriesNavigation)
