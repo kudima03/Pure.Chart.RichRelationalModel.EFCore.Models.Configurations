@@ -167,6 +167,15 @@ public sealed record ChartConfigurationTests
     }
 
     [Fact]
+    public void ChartTypeForeignKeyRestrictsDelete()
+    {
+        IMutableForeignKey fk = _entityType
+            .GetForeignKeys()
+            .Single(fk => fk.PrincipalEntityType.ClrType == typeof(ChartTypeEFCoreModel));
+        Assert.Equal(DeleteBehavior.Restrict, fk.DeleteBehavior);
+    }
+
+    [Fact]
     public void HasOneToOneRelationshipWithXAxis()
     {
         IMutableForeignKey? fk = _entityType
@@ -190,6 +199,28 @@ public sealed record ChartConfigurationTests
         Assert.NotNull(fk);
         Assert.True(fk.IsUnique);
         Assert.Equal(typeof(AxisEFCoreModel), fk.PrincipalEntityType.ClrType);
+    }
+
+    [Fact]
+    public void XAxisForeignKeyRestrictsDelete()
+    {
+        IMutableForeignKey fk = _entityType
+            .GetForeignKeys()
+            .Single(fk =>
+                fk.Properties.Any(p => p.Name == nameof(ChartEFCoreModel.XAxisId))
+            );
+        Assert.Equal(DeleteBehavior.Restrict, fk.DeleteBehavior);
+    }
+
+    [Fact]
+    public void YAxisForeignKeyRestrictsDelete()
+    {
+        IMutableForeignKey fk = _entityType
+            .GetForeignKeys()
+            .Single(fk =>
+                fk.Properties.Any(p => p.Name == nameof(ChartEFCoreModel.YAxisId))
+            );
+        Assert.Equal(DeleteBehavior.Restrict, fk.DeleteBehavior);
     }
 
     [Fact]

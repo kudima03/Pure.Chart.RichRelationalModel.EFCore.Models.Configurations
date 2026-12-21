@@ -10,6 +10,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Breaking:** **`ChartConfiguration`** now maps the chart → chart type
+  (`TypeId`), chart → X axis (`XAxisId`) and chart → Y axis (`YAxisId`) foreign
+  keys with `DeleteBehavior.Restrict` instead of cascade delete. Deleting a chart
+  type or an axis that a chart still uses now throws `DbUpdateException` and
+  deletes nothing; previously it silently deleted every chart that used it, with
+  their series. Unused chart types and axes can still be deleted, and deleting a
+  chart still deletes its series.
+- **Breaking:** Existing schemas need a migration: it drops the three foreign keys
+  and adds them again with `ON DELETE RESTRICT`. Data is kept.
 - **Breaking:** Updated `Pure.Chart.RichRelationalModel.EFCore.Models` to
   `0.1.0-preview.11.0.0`, where `Equals`, `GetHashCode` and `ToString` throw
   `NotSupportedException` on every model: compare the `Id` values instead.
